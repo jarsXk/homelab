@@ -13,8 +13,9 @@ echo "  9 - moonmedia.lan"
 echo "  0 - moondocs.lan"
 echo "  - - moonai.lan"
 echo "  = - moonprint.lan"
-echo "  q - moondns.lan"
-echo "  w - moonproxy.lan"
+echo "  q - moonpdm.lan"
+echo "  w - moondns.lan"
+echo "  e - moonproxy.lan"
 echo "  c - cancel"
 
 while [ "$HOST" = "" ]; do
@@ -33,10 +34,11 @@ while [ "$HOST" = "" ]; do
     0) HOST="moondocs.lan"; break ;;
     -) HOST="moonai.lan"; break ;;
     =) HOST="moonprint.lan"; break ;;
-    q) HOST="moondns.lan"; break ;;
-    w) HOST="moonproxy.lan"; break ;;
+    q) HOST="moonpdm.lan"; break ;;
+    w) HOST="moondns.lan"; break ;;
+    e) HOST="moonproxy.lan"; break ;;
     c) echo "Cancelled connection."; exit 1 ;;
-    *) echo "Incorrect input. Enter 1-9,0,-,=,q,w or c." ;;
+    *) echo "Incorrect input. Enter 1-9,0,-,=,q,w,e or c." ;;
   esac
 done
 

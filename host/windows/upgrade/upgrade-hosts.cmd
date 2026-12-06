@@ -17,6 +17,7 @@ dialog --ascii-lines --begin 5 5 --checklist "Hosts to upgrade" -1 0 0 ^
   "    MoonDocs"  "moondocs.lan  null" off ^
   "    MoonAI"    "moonai.lan    null" off ^
   "    MoonPrint" "moonprint.lan null" off ^
+  "    MoonPDM"   "moonpdm.lan   null" off ^
   "    MoonDNS"   "moondns.lan   null" off ^
   "    MoonProxy" "moonproxy.lan null" off ^
   Inky            "inky.lan      null" off ^
@@ -147,6 +148,12 @@ for %%G in (%RESULT%) do (
   )
 
   if %%G == MoonPrint (
+    set UNI_UPG=yes
+    set DOMAIN=lan
+    set PASS=%LINUXPASS%
+  )
+
+  if %%G == MoonPDM (
     set UNI_UPG=yes
     set DOMAIN=lan
     set PASS=%LINUXPASS%

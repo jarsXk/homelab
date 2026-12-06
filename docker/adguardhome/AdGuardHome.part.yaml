@@ -383,7 +383,10 @@ filtering:
       enabled: true
     - domain: moonprint.yan.lan
       answer: 172.23.2.218
-      enabled: true      
+      enabled: true
+    - domain: moonpdm.yan.lan
+      answer: 172.23.2.219
+      enabled: true
     - domain: moondns.yan.lan
       answer: 172.23.2.250
       enabled: true
