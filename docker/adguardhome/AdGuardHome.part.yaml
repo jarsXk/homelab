@@ -342,6 +342,12 @@ filtering:
     - domain: terra.yan.lan
       answer: 172.23.2.10
       enabled: true
+    - domain: vesta.yan.lan
+      answer: 172.23.2.11
+      enabled: true
+    - domain: '*.vesta.yan.lan'
+      answer: moonproxy.yan.lan
+      enabled: true
     - domain: mani.yan.lan
       answer: 172.23.2.20
       enabled: true
@@ -381,14 +387,17 @@ filtering:
     - domain: moonai.yan.lan
       answer: 172.23.2.214
       enabled: true
-    - domain: moonprint.yan.lan
-      answer: 172.23.2.218
-      enabled: true
     - domain: moonpdm.yan.lan
       answer: 172.23.2.219
       enabled: true
+    - domain: vestaprint.yan.lan
+      answer: 172.23.2.240
+      enabled: true
     - domain: moondns.yan.lan
       answer: 172.23.2.250
+      enabled: true
+    - domain: vestadns.yan.lan
+      answer: 172.23.2.251
       enabled: true
     - domain: moonproxy.yan.lan
       answer: 172.23.2.254

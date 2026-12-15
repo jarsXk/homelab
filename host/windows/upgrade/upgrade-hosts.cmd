@@ -4,30 +4,32 @@ setlocal enabledelayedexpansion
 
 REM Запрос списка хостов
 dialog --ascii-lines --begin 5 5 --checklist "Hosts to upgrade" -1 0 0 ^
-  Terra           "terra.lan     null" off ^
-  Moon            ""                   off ^
-  "  Mani"        "mani.lan      null" off ^
-  "  Luna"        "luna.lan      null" off ^
-  "  Selena"      "selena.lan    null" off ^
-  "  Hina"        "hina.lan      null" off ^
-  "    Phaeton"   "phaeton.lan   null" off ^
-  "    MoonAdmin" "moonadmin.lan null" off ^
-  "    MoonLoad " "moonload.lan  null" off ^
-  "    MoonMedia" "moonmedia.lan null" off ^
-  "    MoonDocs"  "moondocs.lan  null" off ^
-  "    MoonAI"    "moonai.lan    null" off ^
-  "    MoonPrint" "moonprint.lan null" off ^
-  "    MoonPDM"   "moonpdm.lan   null" off ^
-  "    MoonDNS"   "moondns.lan   null" off ^
-  "    MoonProxy" "moonproxy.lan null" off ^
-  Inky            "inky.lan      null" off ^
-  Io              "io.lan        vasilkovo" off ^
-  Europa          "europa.lan    vasilkovo" off ^
-  Mimas           "mimas.lan     chanovo" off ^
-  Ariel           "ariel.lan     yasenevof" off ^
-  Ixion           "ixion.lan     shodnenskaya4" off ^
-  Makemake        "makemake.lan  shodnenskaya5" off ^
-  Proxima         "proxima.wan   web" off ^
+  Terra            "terra.lan      null" off ^
+  Moon             ""                    off ^
+  "  Mani"         "mani.lan       null" off ^
+  "  Luna"         "luna.lan       null" off ^
+  "  Selena"       "selena.lan     null" off ^
+  "  Hina"         "hina.lan       null" off ^
+  "    Phaeton"    "phaeton.lan    null" off ^
+  "    MoonAdmin"  "moonadmin.lan  null" off ^
+  "    MoonLoad "  "moonload.lan   null" off ^
+  "    MoonMedia"  "moonmedia.lan  null" off ^
+  "    MoonDocs"   "moondocs.lan   null" off ^
+  "    MoonAI"     "moonai.lan     null" off ^
+  "    MoonPDM"    "moonpdm.lan    null" off ^
+  "    MoonDNS"    "moondns.lan    null" off ^
+  "    MoonProxy"  "moonproxy.lan  null" off ^
+  Vesta            "vesta.lan      null" off ^
+  "    VestaPrint" "vestaprint.lan null" off ^
+  "    VestaDNS"   "vestadns.lan   null" off ^
+  Inky             "inky.lan       null" off ^
+  Io               "io.lan         vasilkovo" off ^
+  Europa           "europa.lan     vasilkovo" off ^
+  Mimas            "mimas.lan      chanovo" off ^
+  Ariel            "ariel.lan      yasenevof" off ^
+  Ixion            "ixion.lan      shodnenskaya4" off ^
+  Makemake         "makemake.lan   shodnenskaya5" off ^
+  Proxima          "proxima.wan    web" off ^
   2> dialogresult.bak
 cls
 REM Получение и очистка результата
@@ -147,12 +149,6 @@ for %%G in (%RESULT%) do (
     set PASS=%LINUXPASS%
   )
 
-  if %%G == MoonPrint (
-    set UNI_UPG=yes
-    set DOMAIN=lan
-    set PASS=%LINUXPASS%
-  )
-
   if %%G == MoonPDM (
     set UNI_UPG=yes
     set DOMAIN=lan
@@ -166,6 +162,24 @@ for %%G in (%RESULT%) do (
   )
 
   if %%G == MoonProxy (
+    set UNI_UPG=yes
+    set DOMAIN=lan
+    set PASS=%LINUXPASS%
+  )
+
+  if %%G == Vesta (
+    set UNI_UPG=yes
+    set DOMAIN=lan
+    set PASS=%PROXMOXPASS%
+  )
+
+  if %%G == VestaPrint (
+    set UNI_UPG=yes
+    set DOMAIN=lan
+    set PASS=%LINUXPASS%
+  )
+
+  if %%G == VestaDNS (
     set UNI_UPG=yes
     set DOMAIN=lan
     set PASS=%LINUXPASS%
